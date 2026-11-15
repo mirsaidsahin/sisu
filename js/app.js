@@ -1,8 +1,9 @@
 // Sisu arayüz: sayfalar, yönlendirme, olaylar.
 'use strict';
-const ui = { wordQ: '', wordTopic: '', wordStatus: '', wordLimit: 60, openWord: null, quiz: { src: 'all', topics: new Set(), kind: 'mix', len: 10 }, verbTab: 'table', verbQ: '', verbType: 0, openVerb: null, trainTense: 'pres', trainType: 0, gramQ: '', read: {}, listen: {}, shown: {}, review: null };
+const ui = { wordQ: '', wordTopic: '', wordStatus: '', wordLimit: 60, openWord: null, quiz: { src: 'all', topics: new Set(), kind: 'mix', len: 10 }, verbTab: 'table', verbQ: '', verbType: 0, openVerb: null, trainTense: 'pres', trainType: 0, gramQ: '', read: {}, listen: {}, shown: {}, review: null, more: false };
 const NAV = [['home', '⌂', 'Ana sayfa'], ['learn', '★', 'Dersler'], ['words', '▤', 'Kelimeler'], ['grammar', '✎', 'Gramer'], ['verbs', '⚡', 'Fiiller'], ['practice', '◈', 'Pratik'], ['exam', '🎯', 'Sınav'], ['progress', '◔', 'İlerleme']];
-const MOBILE_NAV = ['home', 'learn', 'words', 'grammar', 'practice', 'exam'];
+const MOBILE_NAV = ['home', 'learn', 'words', 'grammar', 'practice'];
+const MORE_NAV = [['verbs', '⚡', 'Fiiller', 'Fiil çekimleri ve alıştırma'], ['exam', '🎯', 'Sınav', 'Deneme sınavı ve sınav bilgisi'], ['placement', '🧭', 'Seviye tespiti', 'Hangi konulardan başlayacağını öğren'], ['progress', '◔', 'İlerleme ve eşitleme', 'İstatistikler, ayarlar, yedek, cihazlar arası eşitleme']];
 const routeOf = () => { const p = (location.hash || '#/home').replace(/^#\/?/, '').split('/').map(decodeURIComponent); return { name: p[0] || 'home', arg: p[1] }; };
 const go = path => { if (location.hash === path) render(); else location.hash = path; };
 const today = () => { const k = dateKey(); if (S.day.k !== k) S.day = { k }; return S.day; };
@@ -28,7 +29,9 @@ function shell(content, name) {
     <div class="sidebar-foot">Sınava <b>${daysToExam()} gün</b><br/>7 Şubat 2027</div></aside>
     <main class="main"><div class="topbar"><div class="crumb">Sisu / <b>${esc(cur[2] || 'Çalışma')}</b></div><div class="top-actions"><span class="date-label">${date}</span>${typeof syncPillHtml === 'function' ? syncPillHtml() : ''}<a class="pill" href="#/progress" title="Günlük hedef">⚡ ${todayXp()} / ${S.goal} XP</a><a class="pill" href="#/progress" title="Seri">🔥 ${st}</a></div></div>
     <div class="view">${content}</div></main>
-    <nav class="mobile-nav">${MOBILE_NAV.map(p => { const n = NAV.find(x => x[0] === p); return `<a class="${parent === p ? 'active' : ''}" href="#/${p}"><span>${n[1]}</span><span>${n[2]}</span></a>`; }).join('')}</nav></div>`;
+    <div class="more-backdrop ${ui.more ? 'open' : ''}" data-a="moreToggle"></div>
+    <div class="more-sheet ${ui.more ? 'open' : ''}" role="menu">${MORE_NAV.map(([p, i, l, d]) => `<a class="more-item ${name === p ? 'active' : ''}" href="#/${p}" data-a="moreClose" role="menuitem"><span class="more-icon">${i}</span><span class="more-main"><b>${l}</b><small>${d}</small></span></a>`).join('')}</div>
+    <nav class="mobile-nav">${MOBILE_NAV.map(p => { const n = NAV.find(x => x[0] === p); return `<a class="${parent === p ? 'active' : ''}" href="#/${p}"><span>${n[1]}</span><span>${n[2]}</span></a>`; }).join('')}<button class="${MORE_NAV.some(m => m[0] === name) ? 'active' : ''}" data-a="moreToggle" aria-expanded="${!!ui.more}"><span>☰</span><span>Daha</span></button></nav></div>`;
 }
 
 /* ================= Ana sayfa ================= */
@@ -406,7 +409,7 @@ function render() {
     lastRoute = key; return;
   }
   if (session) { stopTimer(); session = null; }
-  if (lastRoute !== key) { clearInterval(speakTimer); if (recog) { try { recog.stop(); } catch (e) { } recog = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); if (r.name !== 'review') ui.review = null; }
+  if (lastRoute !== key) { ui.more = false; clearInterval(speakTimer); if (recog) { try { recog.stop(); } catch (e) { } recog = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); if (r.name !== 'review') ui.review = null; }
   const view = VIEWS[r.name] || homeView;
   app.innerHTML = shell(view(r.arg), r.name);
   document.title = 'Sisu · ' + ((NAV.find(n => n[0] === r.name) || [0, 0, r.name === 'placement' ? 'Seviye tespiti' : 'Fince A2'])[2]);
@@ -423,6 +426,8 @@ function finishPractice(kind, idx) {
   toast(`${right} / ${qs.length} doğru · +${right * 3} XP`);
 }
 const actions = Object.assign({}, sessionActions, {
+  moreToggle() { ui.more = !ui.more; document.querySelectorAll('.more-sheet,.more-backdrop').forEach(el => el.classList.toggle('open', ui.more)); const b = $('.mobile-nav button'); if (b) b.setAttribute('aria-expanded', ui.more); },
+  moreClose() { ui.more = false; document.querySelectorAll('.more-sheet,.more-backdrop').forEach(el => el.classList.remove('open')); },
   lesson: d => startLesson(d.id),
   openWord(d) { ui.openWord = ui.openWord === d.fi ? null : d.fi; $('#word-list').innerHTML = wordListHtml(); },
   moreWords() { ui.wordLimit += 100; $('#word-list').innerHTML = wordListHtml(); },

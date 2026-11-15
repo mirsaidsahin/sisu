@@ -1,5 +1,5 @@
 // Önce ağ, olmazsa önbellek: güncellemeler hemen görünür, çevrimdışı da çalışır.
-const CACHE = 'sisu-v10';
+const CACHE = 'sisu-v11';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './css/base.css', './css/app.css',
   './js/words.js', './js/words-extra.js', './js/verbs.js', './js/grammar-1.js', './js/grammar-2.js', './js/practice-base.js', './js/practice.js', './js/core.js', './js/sync.js', './js/session.js', './js/app.js'];
 self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); });
