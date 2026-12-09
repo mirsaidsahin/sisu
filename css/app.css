@@ -259,3 +259,17 @@ a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,
   #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
   .session{padding-bottom:calc(170px + env(safe-area-inset-bottom))}
 }
+
+/* 8 haftalık plan */
+.plan-week{margin-top:14px}.plan-week.now{border-color:var(--green);box-shadow:0 0 0 2px var(--green2)}.plan-week.past{opacity:.78}
+.plan-goal{margin:0 0 10px;color:var(--muted);font-size:14px;line-height:1.5}
+.ms-list{display:flex;flex-direction:column;gap:2px}
+.ms-row{display:flex;align-items:flex-start;gap:10px;padding:8px 2px;border:0;border-top:1px solid #edefe8;background:none;width:100%;text-align:left;font:inherit;font-size:14px;color:var(--ink);text-decoration:none;cursor:default;min-width:0}
+.ms-row:first-child{border-top:0}
+a.ms-row,button.ms-row{cursor:pointer}a.ms-row:hover span:last-child,button.ms-row:hover span:last-child{text-decoration:underline}
+.ms-row>span:last-child{min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.ms-row small{color:var(--muted);font-size:12px;margin-left:4px}
+.ms-box{flex:none;width:20px;height:20px;margin-top:1px;border-radius:6px;border:1.5px solid #c9cfc4;display:grid;place-items:center;font-size:12px;color:#fff;background:#fff}
+.ms-row.done .ms-box{background:var(--green);border-color:var(--green)}.ms-row.done>span:last-child{color:var(--muted);text-decoration:line-through}
+.plan-days{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px solid #edefe8;font-size:13px;color:var(--muted)}
+.plan-days b{color:var(--ink)}.plan-days b.ok{color:var(--green)}.plan-days b.low{color:#b5652c}

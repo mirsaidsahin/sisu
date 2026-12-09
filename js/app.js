@@ -3,7 +3,7 @@
 const ui = { wordQ: '', wordTopic: '', wordStatus: '', wordLimit: 60, openWord: null, quiz: { src: 'all', topics: new Set(), kind: 'mix', len: 10 }, verbTab: 'table', verbQ: '', verbType: 0, openVerb: null, trainTense: 'pres', trainType: 0, gramQ: '', read: {}, listen: {}, shown: {}, review: null, more: false };
 const NAV = [['home', '⌂', 'Ana sayfa'], ['learn', '★', 'Dersler'], ['words', '▤', 'Kelimeler'], ['grammar', '✎', 'Gramer'], ['verbs', '⚡', 'Fiiller'], ['practice', '◈', 'Pratik'], ['exam', '🎯', 'Sınav'], ['progress', '◔', 'İlerleme']];
 const MOBILE_NAV = ['home', 'learn', 'words', 'grammar', 'practice'];
-const MORE_NAV = [['verbs', '⚡', 'Fiiller', 'Fiil çekimleri ve alıştırma'], ['exam', '🎯', 'Sınav', 'Deneme sınavı ve sınav bilgisi'], ['placement', '🧭', 'Seviye tespiti', 'Hangi konulardan başlayacağını öğren'], ['progress', '◔', 'İlerleme ve eşitleme', 'İstatistikler, ayarlar, yedek, cihazlar arası eşitleme']];
+const MORE_NAV = [['plan', '🗓️', 'Sınav planı', '8 haftalık plan ve haftalık hedefler'], ['verbs', '⚡', 'Fiiller', 'Fiil çekimleri ve alıştırma'], ['exam', '🎯', 'Sınav', 'Deneme sınavı ve sınav bilgisi'], ['placement', '🧭', 'Seviye tespiti', 'Hangi konulardan başlayacağını öğren'], ['progress', '◔', 'İlerleme ve eşitleme', 'İstatistikler, ayarlar, yedek, cihazlar arası eşitleme']];
 const routeOf = () => { const p = (location.hash || '#/home').replace(/^#\/?/, '').split('/').map(decodeURIComponent); return { name: p[0] || 'home', arg: p[1] }; };
 const go = path => { if (location.hash === path) render(); else location.hash = path; };
 const today = () => { const k = dateKey(); if (S.day.k !== k) S.day = { k }; return S.day; };
@@ -19,7 +19,7 @@ const ring = (pct, label) => `<div class="ring" style="--progress:${Math.min(100
 /* ================= Kabuk ================= */
 function shell(content, name) {
   const date = new Intl.DateTimeFormat('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-  const st = streak(), cur = NAV.find(n => n[0] === name) || NAV.find(n => name.startsWith(n[0])) || ['', '', name === 'placement' ? 'Seviye tespiti' : ''];
+  const st = streak(), cur = NAV.find(n => n[0] === name) || NAV.find(n => name.startsWith(n[0])) || ['', '', name === 'placement' ? 'Seviye tespiti' : name === 'plan' ? 'Sınav planı' : ''];
   const parent = { quiz: 'words', review: 'words', reading: 'practice', listening: 'practice', writing: 'practice', speaking: 'practice', placement: 'exam' }[name] || name;
   const week = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return { l: 'PSÇPCCP'[(d.getDay() + 6) % 7], on: !!S.xp[dateKey(d)] }; });
   return `<div class="app"><aside class="sidebar"><a class="brand" href="#/home"><div class="brand-mark">S</div><div><div class="brand-name">sisu</div><div class="brand-tag">Fince A2</div></div></a>
@@ -36,23 +36,12 @@ function shell(content, name) {
 
 /* ================= Ana sayfa ================= */
 function homeView() {
-  const d = today(), due = dueWords().length, nl = nextLesson(), ng = nextGrammar(), days = daysToExam();
-  const pr = PRACTICE[dayNum() % PRACTICE.length];
-  const weeks = Math.ceil(days / 7);
-  const phase = weeks > 8 ? ['Temel aşaması', 'Her gün 1 ders + 1 gramer konusu. Hedef: tüm konuları bir kez görmek.'] : weeks > 3 ? ['Pekiştirme aşaması', 'Tekrarları aksatma, zayıf gramer konularını yeniden çöz, her gün bir pratik yap.'] : ['Sınav provası', 'Gün aşırı deneme sınavı, yazma ve konuşma görevlerini süre tutarak çalış.'];
-  const plan = [
-    ['review', '🔁', due ? `${due} kelimeyi tekrar et` : 'Kelime tekrarı', due ? 'Unutmak üzere olduğun kelimeler' : 'Bugün bekleyen tekrar yok – yeni kelime ekleyebilirsin', '#/review'],
-    ['lesson', '★', nl ? `Ders: ${nl.topic.label} ${nl.n}` : 'Tüm dersler tamam', nl ? nl.words.slice(0, 4).map(w => w.fi).join(', ') + '…' : 'Karışık quiz çöz', nl ? '#/learn' : '#/quiz'],
-    ['grammar', '✎', ng ? `Gramer: ${ng.t}` : 'Gramer: karışık test', ng ? ng.fi : 'Bütün konular %80 üstü', ng ? '#/grammar/' + ng.id : '#/grammar'],
-    ['practice', pr[1], `Pratik: ${pr[2]}`, pr[3], '#/' + (pr[0] === 'sentences' ? 'practice' : pr[0])]
-  ];
-  const doneCount = plan.filter(p => d[p[0]]).length;
+  const days = daysToExam();
   const weak = GRAMMAR.filter(g => S.gram[g.id] && S.gram[g.id].tot >= 3).map(g => ({ g, r: (S.gram[g.id].ok || 0) / S.gram[g.id].tot })).filter(x => x.r < 0.7).sort((a, b) => a.r - b.r).slice(0, 3);
   const mist = mistakeWords().slice(0, 5);
   const wod = WORDS[dayNum() % WORDS.length];
-  return `<div class="welcome"><div><div class="eyebrow">Tervetuloa takaisin</div><h1>Hyvää päivää! <em>Sınava ${days} gün.</em></h1><p>${phase[0]}: ${phase[1]}</p></div><div class="level-pill">A2 hedefi · ${examLabel()}</div></div>
-  <section class="hero"><div class="hero-content"><div class="hero-kicker">Bugünkü plan · ${doneCount} / ${plan.length} tamam</div><h2>${due ? `${due} kelime tekrar bekliyor` : nl ? `Sıradaki ders: ${esc(nl.topic.label)}` : 'Bugün karışık tekrar günü'}</h2><p>Günde 30–40 dakika yeter: önce tekrar, sonra yeni ders, sonra bir gramer konusu.</p><a class="primary-button" href="${due ? '#/review' : nl ? '#/learn' : '#/quiz'}">${due ? 'Tekrara başla' : 'Derse başla'} →</a></div><div class="hero-art"><div class="book"><span>suomi</span></div><div class="leaf"></div><div class="leaf two"></div></div></section>
-  <div class="plan">${plan.map(p => `<a class="plan-row ${d[p[0]] ? 'done' : ''}" href="${p[4]}"><span class="plan-check">${d[p[0]] ? '✓' : p[1]}</span><span class="plan-main"><b>${esc(p[2])}</b><small>${esc(p[3])}</small></span><span class="plan-go">→</span></a>`).join('')}</div>
+  return `<div class="welcome"><div><div class="eyebrow">Tervetuloa takaisin</div><h1>Hyvää päivää! <em>Sınava ${days} gün.</em></h1><p>8 haftalık plan: haftada en az 6 gün, günde 60–75 dakika. Bir günü kaçırırsan telafi etme, kaldığın yerden devam et.</p></div><div class="level-pill">A2 hedefi · ${examLabel()}</div></div>
+  ${planHomeHtml()}
   ${homePlacementCard()}
   <div class="section-head"><h3>Durumun</h3><a class="text-link" href="#/progress">Ayrıntılı ilerleme →</a></div>
   <div class="stats four"><div class="stat"><div class="stat-top">Günlük hedef <span class="stat-emoji">⚡</span></div><div class="stat-value">${todayXp()}<small> / ${S.goal} XP</small></div></div><div class="stat"><div class="stat-top">Seri <span class="stat-emoji">🔥</span></div><div class="stat-value">${streak()}<small> gün</small></div></div><div class="stat"><div class="stat-top">Çalışılan kelime <span class="stat-emoji">📚</span></div><div class="stat-value">${learnedCount()}<small> / ${WORDS.length}</small></div></div><div class="stat"><div class="stat-top">Gramer konusu <span class="stat-emoji">✎</span></div><div class="stat-value">${GRAMMAR.filter(g => gramPct(g.id) >= 80).length}<small> / ${GRAMMAR.length}</small></div></div></div>
@@ -321,7 +310,7 @@ function startMockExam() {
   items.push(...tag(sample(VERBS, 3).map(v => exVerb(v, pick(['pres', 'imp', 'neg']), Math.floor(Math.random() * 6))), 'Fiil çekimi'));
   sample(READING, 2).forEach(r => r.questions.forEach(q => items.push(Object.assign(mc({ prompt: q[0], correct: q[1][q[2]], wrong: q[1].filter((_, i) => i !== q[2]), why: q[3], context: `<b>${esc(r.title)}</b><br>${esc(r.text)}` }), { section: 'Okuma' }))));
   if (hasVoice()) sample(LISTENING, 1).forEach(l => l.q.forEach(q => items.push(Object.assign(mc({ prompt: q[0], correct: q[1][q[2]], wrong: q[1].filter((_, i) => i !== q[2]), audio: l.text, why: l.text }), { section: 'Dinleme' }))));
-  startSession({ title: 'Deneme sınavı', items, back: '#/exam', exam: true, minutes: 30, onFinish(r) { S.exams.push({ d: dateKey(), pct: r.pct, right: r.right, total: r.total }); addXp(r.right * 2); } });
+  startSession({ title: 'Deneme sınavı', items, back: '#/exam', exam: true, minutes: 30, onFinish(r) { S.exams.push({ d: dateKey(), pct: r.pct, right: r.right, total: r.total }); addXp(r.right * 2); markDay('mock'); } });
 }
 
 /* ================= Seviye tespiti ve öneriler ================= */
@@ -398,7 +387,7 @@ function progressView() {
 }
 
 /* ================= Yönlendirme ve olaylar ================= */
-const VIEWS = { home: homeView, learn: learnView, words: wordsView, quiz: quizView, review: reviewView, grammar: a => a ? grammarTopicView(a) : grammarView(), verbs: verbsView, practice: practiceView, reading: readingView, listening: listeningView, writing: writingView, speaking: speakingView, exam: examView, placement: placementView, progress: progressView };
+const VIEWS = { home: homeView, learn: learnView, words: wordsView, quiz: quizView, review: reviewView, grammar: a => a ? grammarTopicView(a) : grammarView(), verbs: verbsView, practice: practiceView, reading: readingView, listening: listeningView, writing: writingView, speaking: speakingView, exam: examView, placement: placementView, progress: progressView, plan: planView };
 let lastRoute = '';
 function render() {
   const r = routeOf(), app = $('#app'), key = r.name + '/' + (r.arg || '');
@@ -424,7 +413,7 @@ function finishPractice(kind, idx) {
   const it = kind === 'read' ? READING[idx] : LISTENING[idx], qs = kind === 'read' ? it.questions : it.q, ans = (kind === 'read' ? ui.read : ui.listen)[idx];
   if (Object.keys(ans).length !== qs.length) return;
   const right = qs.filter((q, i) => ans[i] === q[2]).length, key = (kind === 'read' ? 'r' : 'l') + idx;
-  S.prac[key] = Math.max(S.prac[key] || 0, Math.round(right / qs.length * 100)); addXp(right * 3); markDay('practice');
+  S.prac[key] = Math.max(S.prac[key] || 0, Math.round(right / qs.length * 100)); addXp(right * 3); today()[kind === 'read' ? 'reading' : 'listening'] = true; markDay('practice');
   toast(`${right} / ${qs.length} doğru · +${right * 3} XP`);
 }
 const actions = Object.assign({}, sessionActions, {
@@ -443,6 +432,7 @@ const actions = Object.assign({}, sessionActions, {
   gramTest: d => startGrammarTest(d.id),
   gramMixed: () => startGrammarMixed(false),
   gramWeak: () => startGrammarMixed(true),
+  planToggle(d) { S.planDone = S.planDone || {}; if (S.planDone[d.id]) delete S.planDone[d.id]; else S.planDone[d.id] = true; save(); render(); },
   uiSet(d) { ui[d.k] = d.num ? +d.v : d.v; render(); },
   openVerb(d) { ui.openVerb = ui.openVerb === d.inf ? null : d.inf; $('#verb-list').innerHTML = verbListHtml(); },
   verbTrain: startVerbTrain,
@@ -452,10 +442,10 @@ const actions = Object.assign({}, sessionActions, {
   pracAns(d) { const store = d.kind === 'read' ? ui.read : ui.listen, idx = +d.idx; (store[idx] = store[idx] || {})[+d.q] = +d.c; finishPractice(d.kind, idx); render(); },
   showText(d) { ui.shown[d.k] = true; if (d.mark) { S.prac[d.mark] = true; addXp(5); markDay('practice'); } render(); },
   insArea(d) { const el = $('#write-area'); if (!el) return; const s = el.selectionStart, e = el.selectionEnd; el.value = el.value.slice(0, s) + d.ch + el.value.slice(e); el.focus(); el.setSelectionRange(s + 1, s + 1); S.writing[el.dataset.idx] = el.value; save(); },
-  writeCheck(d) { const el = $('#write-area'), idx = +d.idx; if (!el.value.trim() || el.value.trim().split(/\s+/).length < 5) { toast('Önce en az birkaç cümle yazmayı dene.'); el.focus(); return; } S.writing[idx] = el.value; ui.shown['w' + idx] = true; if (!S.prac['w' + idx]) { S.prac['w' + idx] = true; addXp(10); } markDay('practice'); render(); },
+  writeCheck(d) { const el = $('#write-area'), idx = +d.idx; if (!el.value.trim() || el.value.trim().split(/\s+/).length < 5) { toast('Önce en az birkaç cümle yazmayı dene.'); el.focus(); return; } S.writing[idx] = el.value; ui.shown['w' + idx] = true; if (!S.prac['w' + idx]) { S.prac['w' + idx] = true; addXp(10); } today().writing = true; markDay('practice'); render(); },
   speakStart(d) {
     clearInterval(speakTimer); let left = +d.secs; const el = $('#speak-timer'); el.textContent = left; el.classList.add('run');
-    speakTimer = setInterval(() => { left--; const e2 = $('#speak-timer'); if (!e2) return clearInterval(speakTimer); e2.textContent = Math.max(0, left); if (left <= 0) { clearInterval(speakTimer); e2.classList.remove('run'); e2.textContent = '✓'; if (!S.prac['s' + d.idx]) { S.prac['s' + d.idx] = true; addXp(5); } markDay('practice'); toast('Süre doldu. Şimdi model cevabı dinle.'); } }, 1000);
+    speakTimer = setInterval(() => { left--; const e2 = $('#speak-timer'); if (!e2) return clearInterval(speakTimer); e2.textContent = Math.max(0, left); if (left <= 0) { clearInterval(speakTimer); e2.classList.remove('run'); e2.textContent = '✓'; if (!S.prac['s' + d.idx]) { S.prac['s' + d.idx] = true; addXp(5); } today().speaking = true; markDay('practice'); toast('Süre doldu. Şimdi model cevabı dinle.'); } }, 1000);
   },
   recog() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition, out = $('#sr-out'); if (!SR || !out) return;

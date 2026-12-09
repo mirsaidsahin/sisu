@@ -4,7 +4,8 @@ Kişisel çalışma uygulaması. Sınav: 3 Şubat 2027, Riihimäki. `index.html`
 
 ## Bölümler
 
-- **Ana sayfa** – sınava kalan gün, günlük plan (tekrar → ders → gramer → pratik), seri, zayıf noktalar.
+- **Ana sayfa** – sınava kalan gün, 8 haftalık plana göre bugünün görevleri (tekrar → ders → gramer → yazma/konuşma/dinleme/okuma ya da deneme sınavı), haftalık hedefler, zayıf noktalar.
+- **Sınav planı** – 9 Aralık – 3 Şubat arası 8 hafta: her haftanın gramer konuları ve hedefleri, çalışılan gün sayısı.
 - **Dersler** – 26 konu, 160 kısa ders (6 kelime): tanış, seç, eşleştir, boşluk doldur, dinle, yaz.
 - **Kelimeler** – 938 kelime; arama, konu/durum filtresi, akıllı tekrar (aralıklı tekrar), kelime quizi.
 - **Gramer** – 31 A2 konusu: özet, Türkçe ile karşılaştırma, kural tablosu, örnekler, sık hatalar, mini test.

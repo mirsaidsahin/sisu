@@ -86,6 +86,10 @@ function mergeStates(local, remote) {
   else if (pa.date !== pb.date) out.placement = str(pa.date) > str(pb.date) ? pa : pb;
   else out.placement = num(pa.pct) !== num(pb.pct) ? (num(pa.pct) > num(pb.pct) ? pa : pb) : (jstr(pa) >= jstr(pb) ? pa : pb);
 
+  out.planDone = {};
+  const pda = objOf(a.planDone), pdb = objOf(b.planDone);
+  keysOf(pda, pdb).forEach(k => { if (pda[k] || pdb[k]) out.planDone[k] = true; });
+
   out.writing = {};
   const wa = objOf(a.writing), wb = objOf(b.writing);
   keysOf(wa, wb).forEach(k => { const x = str(wa[k]), y = str(wb[k]); out.writing[k] = x.length !== y.length ? (x.length > y.length ? x : y) : (x >= y ? x : y); });

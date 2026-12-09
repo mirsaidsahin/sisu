@@ -116,7 +116,7 @@ const TYPE_RULE = { 1: 'Tür 1: son -a/-ä atılır (+KPT)', 2: 'Tür 2: -da/-d�
 
 /* ---------- Durum ---------- */
 const STORE = 'sisu2';
-const defaults = () => ({ srs: {}, xp: {}, goal: 40, gram: {}, lessons: {}, mist: {}, exams: [], placement: null, placementHist: [], writing: {}, prac: {}, day: {}, newPerDay: 10, rate: 0.9, created: dateKey() });
+const defaults = () => ({ srs: {}, xp: {}, goal: 40, gram: {}, lessons: {}, mist: {}, exams: [], placement: null, placementHist: [], planDone: {}, writing: {}, prac: {}, day: {}, newPerDay: 10, rate: 0.9, created: dateKey() });
 let S = defaults();
 try { const raw = localStorage.getItem(STORE); if (raw) S = Object.assign(defaults(), JSON.parse(raw)); } catch (e) { console.warn('Kayıt okunamadı', e); }
 let saveTimer = null;
