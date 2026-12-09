@@ -149,6 +149,10 @@ function gradeCard(fi, grade) {
   c.d = dayNum() + c.i; c.u = Date.now();
   save();
 }
+// "Biliyorum": kelime 2 ay sorulmaz ve öğrenildi sayılır; yanlışlar listesinden çıkar.
+function markKnown(fi) { const c = ensureCard(fi); c.i = 60; c.e = Math.max(c.e, 2.5); c.r = Math.max(c.r, 3); c.d = dayNum() + 60; c.k = 1; c.u = Date.now(); delete S.mist[fi]; save(); }
+// Geri al: kelime yeniden öğreniliyor durumuna döner ve bugün tekrar sorulur.
+function unmarkKnown(fi) { const c = S.srs[fi]; if (!c) return; c.i = 1; c.r = Math.min(c.r, 1); c.d = dayNum(); c.k = 0; c.u = Date.now(); save(); }
 function nextIntervalLabel(fi, grade) {
   const c = S.srs[fi] || { i: 0, e: 2.3, r: 0 };
   let i;

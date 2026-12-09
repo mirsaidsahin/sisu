@@ -273,3 +273,11 @@ a.ms-row,button.ms-row{cursor:pointer}a.ms-row:hover span:last-child,button.ms-r
 .ms-row.done .ms-box{background:var(--green);border-color:var(--green)}.ms-row.done>span:last-child{color:var(--muted);text-decoration:line-through}
 .plan-days{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;margin-top:10px;padding-top:10px;border-top:1px solid #edefe8;font-size:13px;color:var(--muted)}
 .plan-days b{color:var(--ink)}.plan-days b.ok{color:var(--green)}.plan-days b.low{color:#b5652c}
+
+/* Biliyorum / bildiklerini ayıkla */
+.know-row{margin-top:10px}.know-row.center{text-align:center;margin-top:14px;font-size:13px;color:var(--muted)}
+.know-row .text-link{background:none;border:0;padding:4px 2px;font:inherit;font-size:13px;font-weight:600;color:var(--green);cursor:pointer}
+.know-row .text-link .key{display:inline-block;margin-left:6px;font-size:10px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--muted)}
+.soft-button.small{padding:6px 11px;font-size:12px}
+.sweep-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+@media(max-width:700px){.know-row .text-link .key{display:none}}

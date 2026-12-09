@@ -19,8 +19,8 @@ const ring = (pct, label) => `<div class="ring" style="--progress:${Math.min(100
 /* ================= Kabuk ================= */
 function shell(content, name) {
   const date = new Intl.DateTimeFormat('tr-TR', { weekday: 'long', day: 'numeric', month: 'long' }).format(new Date());
-  const st = streak(), cur = NAV.find(n => n[0] === name) || NAV.find(n => name.startsWith(n[0])) || ['', '', name === 'placement' ? 'Seviye tespiti' : name === 'plan' ? 'Sınav planı' : ''];
-  const parent = { quiz: 'words', review: 'words', reading: 'practice', listening: 'practice', writing: 'practice', speaking: 'practice', placement: 'exam' }[name] || name;
+  const st = streak(), cur = NAV.find(n => n[0] === name) || NAV.find(n => name.startsWith(n[0])) || ['', '', name === 'placement' ? 'Seviye tespiti' : name === 'plan' ? 'Sınav planı' : name === 'sweep' ? 'Bildiklerini ayıkla' : ''];
+  const parent = { quiz: 'words', review: 'words', sweep: 'words', reading: 'practice', listening: 'practice', writing: 'practice', speaking: 'practice', placement: 'exam' }[name] || name;
   const week = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - 6 + i); return { l: 'PSÇPCCP'[(d.getDay() + 6) % 7], on: !!S.xp[dateKey(d)] }; });
   return `<div class="app"><aside class="sidebar"><a class="brand" href="#/home"><div class="brand-mark">S</div><div><div class="brand-name">sisu</div><div class="brand-tag">Fince A2</div></div></a>
     <div class="nav-label">Çalışma alanı</div><nav class="nav">${NAV.map(([p, i, l]) => `<a class="${parent === p ? 'active' : ''}" href="#/${p}"><span class="nav-icon">${i}</span>${l}</a>`).join('')}</nav>
@@ -79,12 +79,12 @@ function filteredWords() {
 function wordListHtml() {
   const list = filteredWords(), shown = list.slice(0, ui.wordLimit);
   if (!list.length) return '<div class="empty">Bu filtreyle kelime bulunamadı.</div>';
-  return shown.map(w => { const st = wordStatus(w.fi), open = ui.openWord === w.fi; return `<div class="word-row clickable ${open ? 'open' : ''}" data-a="openWord" data-fi="${esc(w.fi)}"><span class="status-dot ${st}" title="${STATUS_LABEL[st]}"></span><div class="word-main"><div class="word-fi">${esc(w.fi)} <span class="word-pron">${esc(pron(w.fi))}</span></div><div class="word-tr">${esc(w.tr)}</div>${open ? `<div class="word-ex"><b>${esc(w.ex)}</b> <button class="sound" data-a="say" data-text="${esc(w.ex)}" aria-label="Cümleyi dinle">🔊</button><br>${esc(w.exTr)}<div class="word-meta">${STATUS_LABEL[st]}${S.srs[w.fi] ? ` · sonraki tekrar: ${Math.max(0, S.srs[w.fi].d - dayNum())} gün sonra` : ''}${S.mist[w.fi] ? ` · ${S.mist[w.fi]} hata` : ''}</div></div>` : ''}</div><span class="word-tag">${esc(TOPIC_BY_ID[w.topic].label)}</span><button class="sound" data-a="say" data-text="${esc(w.fi)}" aria-label="Dinle">🔊</button></div>`; }).join('') + (list.length > shown.length ? `<button class="soft-button more" data-a="moreWords">${list.length - shown.length} kelime daha göster</button>` : '');
+  return shown.map(w => { const st = wordStatus(w.fi), open = ui.openWord === w.fi; return `<div class="word-row clickable ${open ? 'open' : ''}" data-a="openWord" data-fi="${esc(w.fi)}"><span class="status-dot ${st}" title="${STATUS_LABEL[st]}"></span><div class="word-main"><div class="word-fi">${esc(w.fi)} <span class="word-pron">${esc(pron(w.fi))}</span></div><div class="word-tr">${esc(w.tr)}</div>${open ? `<div class="word-ex"><b>${esc(w.ex)}</b> <button class="sound" data-a="say" data-text="${esc(w.ex)}" aria-label="Cümleyi dinle">🔊</button><br>${esc(w.exTr)}<div class="word-meta">${STATUS_LABEL[st]}${S.srs[w.fi] ? ` · sonraki tekrar: ${Math.max(0, S.srs[w.fi].d - dayNum())} gün sonra` : ''}${S.mist[w.fi] ? ` · ${S.mist[w.fi]} hata` : ''}</div><div class="know-row">${st === 'mastered' ? `<button class="soft-button small" data-a="unknowWord" data-fi="${esc(w.fi)}">↺ Tekrar listesine geri al</button>` : `<button class="soft-button small" data-a="knowWord" data-fi="${esc(w.fi)}">✓ Biliyorum, 2 ay sorma</button>`}</div></div>` : ''}</div><span class="word-tag">${esc(TOPIC_BY_ID[w.topic].label)}</span><button class="sound" data-a="say" data-text="${esc(w.fi)}" aria-label="Dinle">🔊</button></div>`; }).join('') + (list.length > shown.length ? `<button class="soft-button more" data-a="moreWords">${list.length - shown.length} kelime daha göster</button>` : '');
 }
 function wordsView() {
   const due = dueWords().length;
   return `<h1 class="page-title">Kelimeler</h1><p class="page-sub">${WORDS.length} kelime ve ifade · ${learnedCount()} çalışıldı · ${masteredCount()} kalıcı öğrenildi. Bir kelimeye dokununca örnek cümlesi açılır.</p>
-  <div class="action-cards"><a class="action-card" href="#/review"><span class="ac-icon">🔁</span><b>Akıllı tekrar</b><small>${due ? due + ' kelime bekliyor' : 'Bekleyen yok · yeni kelime ekle'}</small></a><a class="action-card" href="#/quiz"><span class="ac-icon">◈</span><b>Kelime quizi</b><small>Konu, tür ve uzunluk seç</small></a><a class="action-card" href="#/learn"><span class="ac-icon">★</span><b>Dersler</b><small>Sırayla 6’şar kelime öğren</small></a></div>
+  <div class="action-cards"><a class="action-card" href="#/review"><span class="ac-icon">🔁</span><b>Akıllı tekrar</b><small>${due ? due + ' kelime bekliyor' : 'Bekleyen yok · yeni kelime ekle'}</small></a><a class="action-card" href="#/quiz"><span class="ac-icon">◈</span><b>Kelime quizi</b><small>Konu, tür ve uzunluk seç</small></a><a class="action-card" href="#/sweep"><span class="ac-icon">✓</span><b>Bildiklerini ayıkla</b><small>Kolay kelimeleri hızlıca tekrardan çıkar</small></a></div>
   <div class="toolbar"><input id="word-search" class="search" placeholder="Fince ya da Türkçe ara…" value="${esc(ui.wordQ)}" data-in="wordQ" aria-label="Kelime ara"/><select class="filter" data-ch="wordTopic" aria-label="Konu"><option value="">Tüm konular</option>${TOPICS.map(t => `<option value="${t.id}" ${ui.wordTopic === t.id ? 'selected' : ''}>${t.icon} ${esc(t.label)} (${t.words.length})</option>`).join('')}</select><select class="filter" data-ch="wordStatus" aria-label="Durum"><option value="">Tüm durumlar</option>${[['new', 'Yeni'], ['learning', 'Öğreniliyor'], ['mastered', 'Öğrenildi'], ['mist', 'Yanlış yaptıklarım']].map(([v, l]) => `<option value="${v}" ${ui.wordStatus === v ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
   <div class="legend"><span><i class="status-dot new"></i>Yeni</span><span><i class="status-dot learning"></i>Öğreniliyor</span><span><i class="status-dot mastered"></i>Öğrenildi</span><span id="word-count">${filteredWords().length} sonuç</span></div>
   <div class="word-list" id="word-list">${wordListHtml()}</div>`;
@@ -139,7 +139,53 @@ function reviewView() {
   <div class="flash-wrap"><div class="quiz-progress"><i style="width:${Math.round(r.i / r.queue.length * 100)}%"></i></div>
   <div class="flash-card" ${r.shown ? '' : 'data-a="reveal" role="button" tabindex="0"'}><div class="flash-label">${isNew ? 'Yeni kelime' : esc(TOPIC_BY_ID[w.topic].label)}</div><div class="flash-word">${esc(w.fi)}</div><div class="flash-pron">${esc(pron(w.fi))} <button class="sound" data-a="say" data-text="${esc(w.fi)}" aria-label="Dinle">🔊</button></div>
   ${r.shown ? `<div class="flash-answer">${esc(w.tr)}</div><div class="flash-example"><b>${esc(w.ex)}</b> <button class="sound" data-a="say" data-text="${esc(w.ex)}" aria-label="Cümleyi dinle">🔊</button><br>${esc(w.exTr)}</div>` : '<div class="flash-hint">Anlamını düşün, sonra karta dokun (Boşluk)</div>'}</div>
-  ${r.shown ? `<div class="grade-row">${[['Tekrar', 'again'], ['Zor', 'hard'], ['İyi', 'good'], ['Kolay', 'easy']].map(([l, c], g) => `<button class="grade ${c}" data-a="grade" data-g="${g}"><b>${l}</b><small>${nextIntervalLabel(w.fi, g)}</small><span class="key">${g + 1}</span></button>`).join('')}</div>` : `<div class="flash-actions"><button class="primary-button big" data-a="reveal">Cevabı göster</button></div>`}</div>`;
+  ${r.shown ? `<div class="grade-row">${[['Tekrar', 'again'], ['Zor', 'hard'], ['İyi', 'good'], ['Kolay', 'easy']].map(([l, c], g) => `<button class="grade ${c}" data-a="grade" data-g="${g}"><b>${l}</b><small>${nextIntervalLabel(w.fi, g)}</small><span class="key">${g + 1}</span></button>`).join('')}</div>` : `<div class="flash-actions"><button class="primary-button big" data-a="reveal">Cevabı göster</button></div>`}
+  <div class="know-row center"><button class="text-link" data-a="knowReview">✓ Bunu zaten biliyorum, 2 ay sorma <span class="key">B</span></button></div></div>`;
+}
+function knowReview() {
+  const r = ui.review; if (!r || r.i >= r.queue.length) return;
+  const fi = r.queue[r.i]; markKnown(fi); addXp(1); r.done++;
+  r.queue = r.queue.filter((x, j) => j <= r.i || x !== fi); r.i++; r.shown = false;
+  if (r.i >= r.queue.length) markDay('review');
+  toast(`“${fi}” öğrenildi sayıldı. Kelimeler sayfasından geri alabilirsin.`); render();
+}
+
+/* ---------- Bildiklerini ayıkla ---------- */
+const sweepPool = (src, topic) => WORDS.filter(w => (!topic || w.topic === topic) && (src === 'new' ? !S.srs[w.fi] : S.srs[w.fi] && wordStatus(w.fi) !== 'mastered'));
+function sweepView() {
+  const sw = ui.sweep;
+  if (sw && sw.i < sw.queue.length) {
+    const w = WORD_BY_FI[sw.queue[sw.i]];
+    return `<h1 class="page-title">Bildiklerini ayıkla</h1><p class="page-sub">${sw.i + 1} / ${sw.queue.length} · ${sw.known.length} biliyorum · ${sw.unknown.length} bilmiyorum</p>
+    <div class="flash-wrap"><div class="quiz-progress"><i style="width:${Math.round(sw.i / sw.queue.length * 100)}%"></i></div>
+    <div class="flash-card" ${sw.shown ? '' : 'data-a="sweepShow" role="button" tabindex="0"'}><div class="flash-label">${esc(TOPIC_BY_ID[w.topic].label)}</div><div class="flash-word">${esc(w.fi)}</div><div class="flash-pron">${esc(pron(w.fi))} <button class="sound" data-a="say" data-text="${esc(w.fi)}" aria-label="Dinle">🔊</button></div>
+    ${sw.shown ? `<div class="flash-answer">${esc(w.tr)}</div>` : '<div class="flash-hint">Anlamından emin değilsen karta dokun</div>'}</div>
+    <div class="sweep-row"><button class="grade again" data-a="sweepAns" data-k="0"><b>✗ Bilmiyorum</b><small>normal tekrarda kalır</small><span class="key">2</span></button><button class="grade easy" data-a="sweepAns" data-k="1"><b>✓ Biliyorum</b><small>2 ay sorulmaz</small><span class="key">1</span></button></div>
+    <div class="know-row center">${sw.hist.length ? '<button class="text-link" data-a="sweepUndo">← Geri al</button> · ' : ''}<button class="text-link" data-a="sweepStop">Bitir</button></div></div>`;
+  }
+  const src = ui.sweepSrc || 'started', topic = ui.sweepTopic || '', pool = sweepPool(src, topic);
+  const started = sweepPool('started', topic).length, fresh = sweepPool('new', topic).length;
+  const summary = sw ? `<div class="panel center"><div class="result-emoji">✅</div><h2>${sw.known.length} kelime öğrenildi sayıldı</h2><p class="page-sub">${sw.unknown.length} kelimeyi bilmediğini söyledin.${sw.src === 'new' && sw.unknown.length ? ' İstersen bunları hemen tekrar listene ekle; bugünden itibaren sorulur.' : ' Bunlar normal tekrarda karşına çıkmaya devam edecek.'}</p><div class="result-actions">${sw.src === 'new' && sw.unknown.length && !sw.added ? `<button class="primary-button big" data-a="sweepAdd">${sw.unknown.length} kelimeyi tekrar listesine ekle</button>` : ''}<a class="soft-button" href="#/review">Akıllı tekrara git</a></div></div>` : '';
+  return `<h1 class="page-title">Bildiklerini ayıkla</h1><p class="page-sub">Kelimeleri hızlıca geç: anında bildiklerine “Biliyorum” de, 2 ay boyunca sorulmasınlar ve tekrar sırası gerçekten zorlandığın kelimelere kalsın.</p>
+  ${summary}
+  <div class="panel setup"><h3>1 · Hangi kelimeler?</h3><div class="chips"><button class="chip ${src === 'started' ? 'on' : ''}" data-a="uiSet" data-k="sweepSrc" data-v="started">Başladığım kelimeler · ${started}</button><button class="chip ${src === 'new' ? 'on' : ''}" data-a="uiSet" data-k="sweepSrc" data-v="new">Henüz görmediğim kelimeler · ${fresh}</button></div>
+  <h3>2 · Konu</h3><select class="filter" data-ch="sweepTopic" aria-label="Konu"><option value="">Tüm konular</option>${TOPICS.map(t => `<option value="${t.id}" ${topic === t.id ? 'selected' : ''}>${t.icon} ${esc(t.label)}</option>`).join('')}</select>
+  <div class="setup-foot"><span>${pool.length ? `${Math.min(pool.length, 50)} kelime${pool.length > 50 ? ` (toplam ${pool.length}, 50’şer gider)` : ''}` : 'Bu seçimde kelime yok'}</span><button class="primary-button big" data-a="sweepStart" ${pool.length ? '' : 'disabled'}>Başla →</button></div></div>
+  <div class="panel info"><b>Dürüst ol:</b> sadece görür görmez anlamını bildiğin kelimelere “Biliyorum” de. Bir saniye bile düşünüyorsan “Bilmiyorum” de; o kelime tekrarda kalsın. Yanlışlıkla işaretlediğin bir kelimeyi Kelimeler sayfasında açıp geri alabilirsin.</div>`;
+}
+function sweepAnswer(known) {
+  const sw = ui.sweep; if (!sw || sw.i >= sw.queue.length) return;
+  const fi = sw.queue[sw.i], prev = S.srs[fi] ? Object.assign({}, S.srs[fi]) : null, prevMist = S.mist[fi];
+  sw.hist.push({ fi, prev, prevMist, known });
+  if (known) { markKnown(fi); sw.known.push(fi); } else sw.unknown.push(fi);
+  sw.i++; sw.shown = false;
+  if (sw.i >= sw.queue.length && sw.known.length) addXp(Math.min(20, sw.known.length));
+  render();
+}
+function sweepUndo() {
+  const sw = ui.sweep, h = sw && sw.hist.pop(); if (!h) return;
+  if (h.known) { if (h.prev) S.srs[h.fi] = h.prev; else delete S.srs[h.fi]; if (h.prevMist) S.mist[h.fi] = h.prevMist; sw.known.pop(); save(); } else sw.unknown.pop();
+  sw.i--; sw.shown = false; render();
 }
 function gradeReview(g) {
   const r = ui.review, fi = r.queue[r.i];
@@ -387,7 +433,7 @@ function progressView() {
 }
 
 /* ================= Yönlendirme ve olaylar ================= */
-const VIEWS = { home: homeView, learn: learnView, words: wordsView, quiz: quizView, review: reviewView, grammar: a => a ? grammarTopicView(a) : grammarView(), verbs: verbsView, practice: practiceView, reading: readingView, listening: listeningView, writing: writingView, speaking: speakingView, exam: examView, placement: placementView, progress: progressView, plan: planView };
+const VIEWS = { home: homeView, learn: learnView, words: wordsView, quiz: quizView, review: reviewView, grammar: a => a ? grammarTopicView(a) : grammarView(), verbs: verbsView, practice: practiceView, reading: readingView, listening: listeningView, writing: writingView, speaking: speakingView, exam: examView, placement: placementView, progress: progressView, plan: planView, sweep: sweepView };
 let lastRoute = '';
 function render() {
   const r = routeOf(), app = $('#app'), key = r.name + '/' + (r.arg || '');
@@ -400,7 +446,7 @@ function render() {
     lastRoute = key; return;
   }
   if (session) { stopTimer(); session = null; }
-  if (lastRoute !== key) { ui.more = false; clearInterval(speakTimer); if (recog) { try { recog.stop(); } catch (e) { } recog = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); if (r.name !== 'review') ui.review = null; }
+  if (lastRoute !== key) { ui.more = false; clearInterval(speakTimer); if (recog) { try { recog.stop(); } catch (e) { } recog = null; } if ('speechSynthesis' in window) speechSynthesis.cancel(); if (r.name !== 'review') ui.review = null; if (r.name !== 'sweep') ui.sweep = null; }
   const view = VIEWS[r.name] || homeView;
   app.innerHTML = shell(view(r.arg), r.name);
   document.title = 'Sisu · ' + ((NAV.find(n => n[0] === r.name) || [0, 0, r.name === 'placement' ? 'Seviye tespiti' : 'Fince A2'])[2]);
@@ -427,6 +473,15 @@ const actions = Object.assign({}, sessionActions, {
   quizStart: startQuiz,
   reveal() { if (ui.review) { ui.review.shown = true; render(); } },
   grade: d => gradeReview(+d.g),
+  knowReview,
+  knowWord(d) { markKnown(d.fi); toast(`“${d.fi}” öğrenildi sayıldı; 2 ay sorulmayacak.`); $('#word-list').innerHTML = wordListHtml(); },
+  unknowWord(d) { unmarkKnown(d.fi); toast(`“${d.fi}” yeniden tekrar listesinde.`); $('#word-list').innerHTML = wordListHtml(); },
+  sweepStart() { const src = ui.sweepSrc || 'started'; const pool = sweepPool(src, ui.sweepTopic || ''); if (!pool.length) return; ui.sweep = { src, queue: (src === 'new' ? pool : shuffle(pool)).slice(0, 50).map(w => w.fi), i: 0, shown: false, known: [], unknown: [], hist: [] }; render(); },
+  sweepShow() { if (ui.sweep) { ui.sweep.shown = true; render(); } },
+  sweepAns: d => sweepAnswer(d.k === '1'),
+  sweepUndo,
+  sweepStop() { if (ui.sweep) { ui.sweep.queue = ui.sweep.queue.slice(0, ui.sweep.i); if (ui.sweep.known.length) addXp(Math.min(20, ui.sweep.known.length)); } render(); },
+  sweepAdd() { const sw = ui.sweep; if (!sw) return; sw.unknown.forEach(fi => { const c = ensureCard(fi); c.d = dayNum(); }); save(); sw.added = true; toast(sw.unknown.length + ' kelime tekrar listene eklendi.'); render(); },
   reviewMore() { buildReview(false); render(); },
   reviewNew() { buildReview(true); render(); },
   gramTest: d => startGrammarTest(d.id),
@@ -493,9 +548,19 @@ document.addEventListener('change', e => {
   }
 });
 document.addEventListener('keydown', e => {
-  if (routeOf().name !== 'review' || !ui.review || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (/INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || e.ctrlKey || e.metaKey || e.altKey) return;
+  const route = routeOf().name;
+  if (route === 'sweep') {
+    const sw = ui.sweep; if (!sw || sw.i >= sw.queue.length) return;
+    if (e.key === '1') sweepAnswer(true); else if (e.key === '2') sweepAnswer(false);
+    else if (e.key === ' ' && !sw.shown) { e.preventDefault(); actions.sweepShow(); }
+    else if (e.key === 'Backspace') { e.preventDefault(); sweepUndo(); }
+    return;
+  }
+  if (route !== 'review' || !ui.review) return;
   const r = ui.review; if (r.i >= r.queue.length) return;
-  if (!r.shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); actions.reveal(); }
+  if (e.key === 'b' || e.key === 'B') knowReview();
+  else if (!r.shown && (e.key === ' ' || e.key === 'Enter')) { e.preventDefault(); actions.reveal(); }
   else if (r.shown && /^[1-4]$/.test(e.key)) gradeReview(+e.key - 1);
 });
 window.addEventListener('hashchange', render);
