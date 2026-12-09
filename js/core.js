@@ -204,12 +204,23 @@ function toast(msg) {
 /* ---------- Cevap karşılaştırma ---------- */
 const norm = s => String(s).toLowerCase().replace(/[.,!?;:"“”’'()–—-]/g, ' ').replace(/\s+/g, ' ').trim();
 const fold = s => norm(s).replace(/ä/g, 'a').replace(/ö/g, 'o').replace(/å/g, 'a');
-// 2 = tam doğru, 1 = sadece ä/ö hatası, 0 = yanlış
-function checkTyped(input, answers) {
+// a ile b arasında en fazla 1 harf farkı var mı (eksik, fazla, farklı ya da yer değiştirmiş iki harf)
+function oneEditAway(a, b) {
+  if (a === b) return true;
+  const la = a.length, lb = b.length;
+  if (Math.abs(la - lb) > 1) return false;
+  let i = 0; while (i < la && i < lb && a[i] === b[i]) i++;
+  if (la === lb) return a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+  return la > lb ? a.slice(i + 1) === b.slice(i) : a.slice(i) === b.slice(i + 1);
+}
+// 2 = tam doğru, 1 = sadece ä/ö hatası, 3 = 1 harflik yazım hatası (typo izinliyse), 0 = yanlış
+// Typo payı sadece kelime yazmada verilir; fiil çekiminde tek harf gramerin kendisidir (puhun/puhut).
+function checkTyped(input, answers, typo) {
   const n = norm(input);
   if (!n) return 0;
   if (answers.some(a => norm(a) === n)) return 2;
   if (answers.some(a => fold(a) === fold(input))) return 1;
+  if (typo && !WORD_BY_FI[n] && answers.some(a => fold(a).length >= 4 && oneEditAway(fold(a), fold(input)))) return 3;
   return 0;
 }
 // "aramak; çalmak" → ['aramak','çalmak', tam metin]

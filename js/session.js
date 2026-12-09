@@ -16,9 +16,9 @@ function distract(word, field, n = 3) {
 }
 const exFiTr = w => mc({ prompt: w.fi, sub: 'Türkçesi nedir?', correct: w.tr, wrong: distract(w, 'tr'), word: w.fi, say: w.fi, big: true, why: w.ex ? w.ex + ' — ' + w.exTr : '' });
 const exTrFi = w => mc({ prompt: w.tr, sub: 'Fincesi nedir?', correct: w.fi, wrong: distract(w, 'fi'), word: w.fi, sayAfter: w.fi, big: true, why: w.ex ? w.ex + ' — ' + w.exTr : '' });
-const exType = w => ({ type: 'type', prompt: w.tr, sub: 'Fincesini yaz', answers: [w.fi], word: w.fi, sayAfter: w.fi, why: w.ex ? w.ex + ' — ' + w.exTr : '' });
+const exType = w => ({ type: 'type', prompt: w.tr, sub: 'Fincesini yaz', answers: [w.fi], typo: true, word: w.fi, sayAfter: w.fi, why: w.ex ? w.ex + ' — ' + w.exTr : '' });
 const exListen = w => mc({ prompt: 'Dinle ve anlamını seç', audio: w.fi, correct: w.tr, wrong: distract(w, 'tr'), word: w.fi, reveal: w.fi });
-const exDictation = w => ({ type: 'type', prompt: 'Dinle ve duyduğunu yaz', audio: w.fi, answers: [w.fi], word: w.fi, why: w.tr });
+const exDictation = w => ({ type: 'type', prompt: 'Dinle ve duyduğunu yaz', audio: w.fi, answers: [w.fi], typo: true, word: w.fi, why: w.tr });
 function exCloze(w) {
   if (!w.ex || w.fi.includes(' ')) return null;
   const re = new RegExp('(^|[\\s“"(])' + w.fi.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?=[\\s.,!?)”"]|$)', 'i');
@@ -221,7 +221,7 @@ const sessionActions = {
   ins(d) { const el = $('#type-input'); if (!el) return; const s = el.selectionStart, e = el.selectionEnd; el.value = el.value.slice(0, s) + d.ch + el.value.slice(e); el.focus(); el.setSelectionRange(s + 1, s + 1); },
   check() {
     const it = curItem(), st = session.st; if (st.resolved) return;
-    if (it.type === 'type') { const el = $('#type-input'); st.given = el ? el.value : ''; if (!st.given.trim()) { el && el.focus(); return; } const r = checkTyped(st.given, it.answers); resolveItem(r > 0, r === 1 ? 'Doğru – ama ä/ö harflerine dikkat: ' + (it.show || it.answers[0]) : ''); }
+    if (it.type === 'type') { const el = $('#type-input'); st.given = el ? el.value : ''; if (!st.given.trim()) { el && el.focus(); return; } const r = checkTyped(st.given, it.answers, it.typo); resolveItem(r > 0, r === 1 ? 'Doğru – ama ä/ö harflerine dikkat: ' + (it.show || it.answers[0]) : r === 3 ? 'Doğru sayıldı – küçük yazım hatası. Doğrusu: ' + (it.show || it.answers[0]) : ''); }
     else if (it.type === 'build') { const given = st.picked.map(i => it.tokens[i]).join(' '); st.given = given; resolveItem(norm(given) === norm(it.answer)); }
   },
   giveup() { const it = curItem(), st = session.st; if (st.resolved) return; if (it.type === 'type') { const el = $('#type-input'); st.given = el ? el.value : ''; } resolveItem(false); },
