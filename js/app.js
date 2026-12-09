@@ -511,4 +511,11 @@ document.addEventListener('keydown', e => {
 window.addEventListener('hashchange', render);
 window.addEventListener('pagehide', () => { try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { } });
 render();
-if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) navigator.serviceWorker.register('sw.js').catch(() => { });
+if ('serviceWorker' in navigator && location.protocol.startsWith('http') && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  // Yeni sürüm devreye girince sayfayı bir kez yenile (alıştırma ortasındaysa bekle).
+  const hadController = !!navigator.serviceWorker.controller;
+  let reloaded = false;
+  const reloadWhenIdle = () => { if (reloaded) return; if (typeof session !== 'undefined' && session && !session.done) return setTimeout(reloadWhenIdle, 5000); reloaded = true; location.reload(); };
+  navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController) reloadWhenIdle(); });
+  navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(reg => { document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') reg.update().catch(() => { }); }); }).catch(() => { });
+}
