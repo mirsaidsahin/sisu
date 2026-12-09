@@ -484,4 +484,87 @@ onnettomuus|kaza|sorun|Tiellä tapahtui onnettomuus.|Yolda kaza oldu.
 tulipalo|yangın|sorun|Soita 112, jos on tulipalo.|Yangın varsa 112’yi ara.
 apua|imdat; yardım|sorun|Apua! Tarvitsen apua.|İmdat! Yardıma ihtiyacım var.
 valitus|şikâyet|sorun|Haluan tehdä valituksen.|Şikâyette bulunmak istiyorum.
+eikä|ne de; ve ... değil|baglac|Hän ei puhu ruotsia eikä englantia.|O ne İsveççe ne de İngilizce konuşuyor.
+kunnes|-ene kadar|baglac|Odota tässä, kunnes tulen takaisin.|Ben dönene kadar burada bekle.
+lisäksi|ayrıca|baglac|Lisäksi tarvitsen henkilökortin.|Ayrıca bir kimlik kartına ihtiyacım var.
+enää|artık|baglac|En asu enää Turussa.|Artık Turku’da yaşamıyorum.
+varmasti|kesinlikle; mutlaka|baglac|Tulen varmasti ajoissa.|Kesinlikle zamanında gelirim.
+juuri|tam; az önce|baglac|Tulin juuri kotiin.|Az önce eve geldim.
+onneksi|neyse ki|baglac|Onneksi bussi tuli ajoissa.|Neyse ki otobüs zamanında geldi.
+takaisin|geri|baglac|Tulen takaisin kello viisi.|Saat beşte geri gelirim.
+huolissaan|endişeli|duygu|Äiti on huolissaan sinusta.|Annem senin için endişeli.
+jännittää|heyecanlanmak; gerilmek|duygu|Minua jännittää huominen haastattelu.|Yarınki mülakat için heyecanlıyım.
+yllättynyt|şaşırmış|duygu|Olen yllättynyt hyvästä tuloksesta.|İyi sonuca şaşırdım.
+ylpeä|gururlu|duygu|Olen ylpeä sinusta.|Seninle gurur duyuyorum.
+kiitollinen|minnettar|duygu|Olen kiitollinen avusta.|Yardım için minnettarım.
+pettynyt|hayal kırıklığına uğramış|duygu|Olin pettynyt tulokseen.|Sonuçtan hayal kırıklığına uğradım.
+kyllästynyt|bıkmış|duygu|Olen kyllästynyt odottamaan.|Beklemekten bıktım.
+muutto|taşınma|ev|Muutto on ensi viikolla.|Taşınma gelecek hafta.
+vuokrasopimus|kira sözleşmesi|ev|Allekirjoitan vuokrasopimuksen tänään.|Kira sözleşmesini bugün imzalıyorum.
+isännöitsijä|apartman yöneticisi|ev|Soitan isännöitsijälle huomenna.|Yarın apartman yöneticisini arayacağım.
+huoltomies|bakım görevlisi; tamirci|ev|Huoltomies korjaa oven.|Bakım görevlisi kapıyı tamir ediyor.
+kierrätys|geri dönüşüm|ev|Kierrätys on tärkeää.|Geri dönüşüm önemlidir.
+meteli|gürültü|ev|Ulkona on kova meteli.|Dışarıda çok gürültü var.
+tiskikone|bulaşık makinesi|ev|Tiskikone on keittiössä.|Bulaşık makinesi mutfakta.
+uuni|fırın|ev|Pizza on uunissa.|Pizza fırında.
+rivitalo|sıra ev|ev|Asumme rivitalossa.|Sıra evde oturuyoruz.
+omakotitalo|müstakil ev|ev|Isovanhempani asuvat omakotitalossa.|Büyükannemle büyükbabam müstakil evde oturuyor.
+porraskäytävä|merdiven boşluğu|ev|Porraskäytävässä on kylmä.|Merdiven boşluğunda hava soğuk.
+postilaatikko|posta kutusu|ev|Postilaatikossa on kirje.|Posta kutusunda mektup var.
+vastaanotto|muayene; poliklinik|saglik|Lääkärin vastaanotto alkaa kello yhdeksän.|Doktor muayenesi saat dokuzda başlıyor.
+sairausloma|hastalık izni|saglik|Sain kolme päivää sairauslomaa.|Üç gün hastalık izni aldım.
+laastari|yara bandı|saglik|Tarvitsen laastarin.|Yara bandına ihtiyacım var.
+särky|ağrı|saglik|Särky ei mene ohi.|Ağrı geçmiyor.
+yskä|öksürük|saglik|Minulla on yskä ja kuume.|Öksürüğüm ve ateşim var.
+tabletti|hap; tablet|saglik|Ota yksi tabletti aamulla.|Sabah bir hap al.
+hengittää|nefes almak|saglik|Minun on vaikea hengittää.|Nefes almak benim için zor.
+tutkia|muayene etmek; incelemek|saglik|Lääkäri tutkii potilasta.|Doktor hastayı muayene ediyor.
+hakemus|başvuru|is|Lähetän hakemuksen huomenna.|Başvuruyu yarın gönderiyorum.
+ansioluettelo|özgeçmiş (CV)|is|Liitän ansioluettelon viestiin.|Özgeçmişi mesaja ekliyorum.
+harjoittelu|staj|is|Teen harjoittelun kaupassa.|Stajımı markette yapıyorum.
+esimies|amir|is|Esimies on kokouksessa.|Amir toplantıda.
+palaveri|toplantı|is|Palaveri alkaa kello kymmenen.|Toplantı saat onda başlıyor.
+haastattelu|mülakat|is|Haastattelu on keskiviikkona.|Mülakat çarşamba günü.
+kesätyö|yaz işi|is|Haen kesätyötä.|Yaz işi arıyorum.
+osa-aikatyö|yarı zamanlı iş|is|Etsin osa-aikatyötä.|Yarı zamanlı bir iş arıyorum.
+vakituinen|kadrolu; sürekli|is|Sain vakituisen työpaikan.|Kadrolu bir iş buldum.
+määräaikainen|belirli süreli|is|Työsopimus on määräaikainen.|İş sözleşmesi belirli süreli.
+verokortti|vergi kartı|is|Tarvitsen verokortin.|Vergi kartına ihtiyacım var.
+täyttää|doldurmak|iletisim|Täytän lomakkeen.|Formu dolduruyorum.
+allekirjoittaa|imzalamak|iletisim|Allekirjoita tähän.|Buraya imzala.
+henkilökortti|kimlik kartı|iletisim|Minulla on henkilökortti mukana.|Yanımda kimlik kartı var.
+postinumero|posta kodu|iletisim|Mikä on postinumerosi?|Posta kodun nedir?
+vastaaja|telesekreter (sesli mesaj kutusu)|iletisim|Jätä viesti vastaajaan.|Telesekretere mesaj bırak.
+jättää|bırakmak|iletisim|Voinko jättää viestin?|Mesaj bırakabilir miyim?
+peruuttaa|iptal etmek|iletisim|Haluan peruuttaa varauksen.|Rezervasyonu iptal etmek istiyorum.
+siirtää|ertelemek; taşımak|iletisim|Voimmeko siirtää palaverin torstaille?|Toplantıyı perşembeye erteleyebilir miyiz?
+ohje|talimat; kılavuz|iletisim|Luen ohjeen ensin.|Önce talimatı okuyorum.
+eräpäivä|son ödeme tarihi|duyuru|Laskun eräpäivä on perjantaina.|Faturanın son ödeme tarihi cuma.
+oleskelulupa|oturma izni|duyuru|Oleskelulupani päättyy maaliskuussa.|Oturma iznim Mart’ta bitiyor.
+Kela|Kela (sosyal güvenlik kurumu)|duyuru|Haen tukea Kelalta.|Kela’dan destek için başvuruyorum.
+ajokortti|ehliyet|duyuru|Minulla on suomalainen ajokortti.|Fin ehliyetim var.
+lupa|izin|duyuru|Tarvitsen siihen luvan.|Bunun için izne ihtiyacım var.
+tili|banka hesabı|duyuru|Tilillä on vähän rahaa.|Hesapta az para var.
+harrastaa|(hobi olarak) uğraşmak|hobi|Harrastan juoksua.|Hobim koşu.
+uida|yüzmek|hobi|Haluan uida kesällä.|Yazın yüzmek istiyorum.
+luistella|buz pateni yapmak|hobi|Luistelen talvella järvellä.|Kışın gölde buz pateni yapıyorum.
+lenkki|yürüyüş; koşu turu|hobi|Menen lenkille töiden jälkeen.|İşten sonra yürüyüşe çıkıyorum.
+näyttely|sergi|hobi|Näyttely on auki sunnuntaihin asti.|Sergi pazara kadar açık.
+lainata|ödünç almak; ödünç vermek|hobi|Voinko lainata kirjan kirjastosta?|Kütüphaneden kitap ödünç alabilir miyim?
+tentti|sınav (üniversite/kurs)|okul|Tentti on huomenna.|Sınav yarın.
+luento|ders; konferans|okul|Luento alkaa kello kahdeksan.|Ders saat sekizde başlıyor.
+opintopiste|kredi (AKTS)|okul|Kurssista saa viisi opintopistettä.|Bu kurstan beş kredi alınır.
+läsnä|mevcut; hazır bulunan|okul|Olen tänään läsnä.|Bugün buradayım.
+poissa|yok; uzakta|okul|Opettaja on tänään poissa.|Öğretmen bugün yok.
+poissaolo|devamsızlık|okul|Minulla on kaksi poissaoloa.|İki devamsızlığım var.
+matkakortti|ulaşım kartı|seyahat|Ostan matkakortin asemalta.|Ulaşım kartını istasyondan alıyorum.
+raide|peron (hat)|seyahat|Juna lähtee raiteelta kolme.|Tren 3. perondan kalkıyor.
+lento|uçuş|seyahat|Lento lähtee kello kuusi.|Uçuş saat altıda kalkıyor.
+varaus|rezervasyon|seyahat|Tein varauksen ravintolaan.|Restorana rezervasyon yaptım.
+matkustaa|seyahat etmek|seyahat|Matkustan Turkkiin kesällä.|Yazın Türkiye’ye seyahat ediyorum.
+pyörä|bisiklet|seyahat|Menen töihin pyörällä.|İşe bisikletle gidiyorum.
+liikennevalot|trafik ışıkları|sehir|Odota liikennevaloissa.|Trafik ışıklarında bekle.
+suojatie|yaya geçidi|sehir|Ylitä tie suojatiellä.|Yolu yaya geçidinden geç.
+kulma|köşe|sehir|Kauppa on kulmassa.|Market köşede.
+sovituskoppi|deneme kabini|alisveris|Sovituskoppi on tuolla.|Deneme kabini orada.
 `;
