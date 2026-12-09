@@ -140,7 +140,7 @@ function panelInner() {
     <li><b>github.com</b> adresine gir ve hesabınla giriş yap (hesabın yoksa ücretsiz aç).</li>
     <li>Sağ üstteki profil resmin → <b>Settings</b> → sol menünün en altında <b>Developer settings</b>.</li>
     <li><b>Personal access tokens</b> → <b>Tokens (classic)</b> → <b>Generate new token</b> → “Generate new token (classic)”.</li>
-    <li>İzinlerden <b>yalnızca “gist”</b> kutusunu işaretle. Süreyi “No expiration” yap ya da 7 Şubat 2027’den sonrasını seç. En alttan oluştur, çıkan anahtarı kopyala ve yukarıya yapıştır.</li></ol></details>`;
+    <li>İzinlerden <b>yalnızca “gist”</b> kutusunu işaretle. Süreyi “No expiration” yap ya da 3 Şubat 2027’den sonrasını seç. En alttan oluştur, çıkan anahtarı kopyala ve yukarıya yapıştır.</li></ol></details>`;
   const form = `<input type="password" id="sync-token" class="sync-input" placeholder="GitHub erişim anahtarı (ghp_…)" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="GitHub erişim anahtarı"><button class="primary-button" data-a="syncConnect">${cfg ? 'Yeniden bağlan' : 'Bağlan'}</button>`;
   if (!cfg) return `<p class="sync-text">İlerlemeni telefon ve bilgisayar arasında otomatik eşitle. Veriler yalnızca senin GitHub hesabındaki <b>gizli bir Gist</b>’te durur.</p>
     <p class="sync-text">Anahtar <b>yalnızca bu tarayıcıda</b> saklanır; yedek dosyasına girmez ve başka hiçbir yere gönderilmez.</p>

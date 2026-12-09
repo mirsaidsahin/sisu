@@ -220,7 +220,7 @@ ${T('0–10|11–19 (-toista)|Onluklar (-kymmentä)|Büyükler',['0 nolla|11 yks
 ${T('|Yalın|-na (tarihte)',['1.|ensimmäinen|ensimmäisenä','2.|toinen|toisena','3.|kolmas|kolmantena','4.|neljäs|neljäntenä','5.|viides|viidentenä','6.|kuudes|kuudentena','7.|seitsemäs|seitsemäntenä','8.|kahdeksas|kahdeksantena','9.|yhdeksäs|yhdeksäntenä','10.|kymmenes|kymmenentenä','20.|kahdeskymmenes|kahdentenakymmenentenä'])}
 <h4>5. Tarih</h4>
 <p><b>Bugün ayın kaçı?</b> <i>Tänään on seitsemä<b>s</b> helmikuu<b>ta</b>.</i> (7.2.)</p>
-<p><b>Ne zaman?</b> <i>Koe on seitsemä<b>ntenä</b> helmikuu<b>ta</b>.</i> = Sınav 7 Şubat’ta.</p>
+<p><b>Ne zaman?</b> <i>Koe on kolma<b>ntena</b> helmikuu<b>ta</b>.</i> = Sınav 3 Şubat’ta.</p>
 <p><b>Yıl:</b> <i>vuonna 2027</i>. <b>Yaş:</b> <i>Olen 25-vuotias. / Olen 25 vuotta vanha.</i></p>
 <p><b>Kat:</b> <i>Asun kolmanne<b>ssa</b> kerrokse<b>ssa</b>.</i> (sıra sayısı da çekilir: kolmas → kolmanne-)</p>
 <h4>6. Çekilmiş sayılar (sık görülenler)</h4>

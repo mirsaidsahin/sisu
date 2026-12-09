@@ -187,19 +187,25 @@ function resultView() {
   const r = session.result, ex = session.exam;
   const emoji = r.pct >= 90 ? '🏆' : r.pct >= 70 ? '🎉' : r.pct >= 50 ? '💪' : '📚';
   const msg = r.pct >= 90 ? 'Mükemmel! Bu konu sende.' : r.pct >= 70 ? 'Çok iyi gidiyorsun.' : r.pct >= 50 ? 'Fena değil, biraz daha tekrar.' : 'Bu konuyu bir kez daha çalışalım.';
-  let sections = '';
+  let sections = '', examMsg = '';
   if (ex) {
     const by = {};
     session.items.forEach(it => { const s = it.section || 'Diğer'; by[s] = by[s] || { r: 0, t: 0 }; by[s].t++; });
     session.log.forEach(l => { if (l.ok) by[l.it.section || 'Diğer'].r++; });
+    const weak = Object.entries(by).filter(([, v]) => v.r / v.t < 0.6).map(([k]) => k);
+    const passed = r.pct >= 75 && !weak.length;
+    examMsg = passed ? 'Geçer not! Toplam %75 ve her bölüm %60 üzeri (gerçek sınavda 30/40 ve her bölümde en az 6 puan).'
+      : (r.pct < 75 ? `Toplam %${r.pct}; geçmek için %75 (30/40) gerekir.` + (weak.length ? ` Ayrıca her bölümde en az %60 gerekir; zayıf bölüm: ${weak.join(', ')}.` : '')
+        : `Toplam %${r.pct} yeterli, ama her bölümde en az %60 gerekir; zayıf bölüm: ${weak.join(', ')}.`);
+    session.examPassed = passed;
     sections = `<div class="result-sections">${Object.entries(by).map(([k, v]) => `<div class="bar-row"><span>${esc(k)}</span><div class="bar"><i style="width:${Math.round(v.r / v.t * 100)}%"></i></div><b>${v.r}/${v.t}</b></div>`).join('')}</div>`;
   }
   const wrongList = ex ? session.items.filter(it => !session.log.some(l => l.it === it && l.ok)) : session.wrongs;
   const answerOf = it => it.type === 'mc' ? it.opts[it.ans] : it.type === 'type' ? (it.show || it.answers[0]) : it.type === 'build' ? it.answer : it.type === 'match' ? it.pairs.map(p => p.join(' = ')).join(', ') : '';
   return `<div class="session"><div class="result-card">
-    <div class="result-emoji">${emoji}</div><h1 class="page-title">${esc(session.title)}</h1>
+    <div class="result-emoji">${ex ? (session.examPassed ? '🎉' : '📚') : emoji}</div><h1 class="page-title">${esc(session.title)}</h1>
     <div class="result-score">${r.right} / ${r.total}<small> doğru · %${r.pct}</small></div>
-    <p class="page-sub">${ex ? (r.pct >= 60 ? 'Geçer not! (%60 ve üzeri)' : 'Henüz geçer not değil (%60 gerekir).') : msg}${ex ? '' : ` · +${session.right * session.xpEach + 10} XP`}</p>
+    <p class="page-sub">${ex ? esc(examMsg) : msg}${ex ? '' : ` · +${session.right * session.xpEach + 10} XP`}</p>
     ${sections}
     ${wrongList.length ? `<div class="result-wrongs"><h3>Tekrar bakılacaklar (${wrongList.length})</h3>${wrongList.map(it => `<div class="wrong-row"><div class="wr-q">${esc(it.audio ? '🔊 ' + it.audio : it.prompt || 'Eşleştirme')}</div><div class="wr-a">✓ ${esc(answerOf(it))}</div>${it.why ? `<div class="wr-w">${esc(it.why)}</div>` : ''}</div>`).join('')}</div>` : '<p class="result-clean">Hiç hata yok. 👏</p>'}
     <div class="result-actions">${wrongList.length ? `<button class="soft-button" data-a="retryWrongs">Yanlışları tekrar çöz</button>` : ''}<button class="primary-button big" data-a="quit">Bitti</button></div>

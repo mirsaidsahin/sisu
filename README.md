@@ -1,6 +1,6 @@
 # Sisu · Fince A2 sınavına hazırlık
 
-Kişisel çalışma uygulaması. Hedef: 7 Şubat 2027. `index.html` dosyasını aç (dinleme için Microsoft Edge önerilir).
+Kişisel çalışma uygulaması. Sınav: 3 Şubat 2027, Riihimäki. `index.html` dosyasını aç (dinleme için Microsoft Edge önerilir).
 
 ## Bölümler
 

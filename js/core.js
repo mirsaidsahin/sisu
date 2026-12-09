@@ -1,6 +1,10 @@
 // Sisu çekirdek: veri, durum, SRS, fiil çekimi, ses, yardımcılar.
 'use strict';
-const EXAM_DATE = new Date(2027, 1, 7);
+// HAMK A2 dil sınavı: 3 Şubat 2027, Riihimäki.
+const EXAM = { date: new Date(2027, 1, 3), label: '3 Şubat 2027', place: 'Riihimäki' };
+const examInfo = () => EXAM;
+const examDate = () => examInfo().date;
+const examLabel = () => examInfo().label;
 const $ = (sel, root) => (root || document).querySelector(sel);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const shuffle = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -9,7 +13,7 @@ const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 const pad = n => String(n).padStart(2, '0');
 const dateKey = (d = new Date()) => d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
 const dayNum = (d = new Date()) => Math.floor(new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime() / 86400000 + 0.5);
-const daysToExam = () => Math.max(0, dayNum(EXAM_DATE) - dayNum());
+const daysToExam = () => Math.max(0, dayNum(examDate()) - dayNum());
 
 /* ---------- Veri ---------- */
 const parseLines = txt => txt.trim().split('\n').map(l => l.split('|').map(s => s.trim()));
