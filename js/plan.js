@@ -6,7 +6,7 @@
 const PLAN_WEEKS = [
   { from: '2026-12-09', to: '2026-12-15', title: 'Yeniden başla', goal: 'Ritmi geri kazan: bekleyen tekrarları erit, tespit sınavında yanlış yaptığın temel konuları otur.', gram: ['fiil-turleri', 'genetiivi', 'partitiivi', 'imperfekti'],
     ms: [{ id: 'srs0', t: 'Bekleyen kelime tekrarlarını sıfıra indir', auto: () => dueWords().length === 0 },
-      { id: 'reg', t: 'Pakki’de 3 Şubat Riihimäki oturumuna kaydol (kayıt 14–18 Aralık arası 08.00’de açılır, her oturumda 10 yer var)' }] },
+      { id: 'reg', t: '18 Aralık Cuma 08.00’de Pakki’de 3 Şubat Riihimäki oturumuna kaydol (yer sırası kayıt sırasına göre)' }] },
   { from: '2026-12-16', to: '2026-12-22', title: 'Hâller ve yer', goal: 'Fincenin iskeleti olan hâlleri otur: nerede, nereden, nereye; saat ve sayılar.', gram: ['haller', 'ic-yer', 'dis-yer', 'sayilar', 'zaman'],
     ms: [{ id: 'reg2', t: 'Kaydının Pakki’de onaylandığını kontrol et' },
       { id: 'w2', t: 'En az 2 yazma görevi yaz', auto: () => planCount('w') >= 2 }] },
