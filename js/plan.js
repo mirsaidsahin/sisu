@@ -87,6 +87,7 @@ function planHomeHtml() {
   const wi = planWeekIndex(), w = PLAN_WEEKS[wi], tasks = planTasks(), done = tasks.filter(planTaskDone).length, next = tasks.find(t => !planTaskDone(t));
   const sd = planStudyDays(w), msDone = w.ms.filter(planMsDone).length;
   return `<section class="hero"><div class="hero-content"><div class="hero-kicker">Hafta ${wi + 1} / ${PLAN_WEEKS.length} · ${esc(w.title)} · bugün ${done} / ${tasks.length} tamam</div><h2>${next ? esc(next.title) : 'Bugünkü plan tamam 🎉'}</h2><p>${esc(w.goal)} Günde yaklaşık 60–75 dakika.</p><a class="primary-button" href="${next ? next.href : '#/plan'}">${next ? 'Başla' : 'Haftanın planına bak'} →</a></div><div class="hero-art"><div class="book"><span>suomi</span></div><div class="leaf"></div><div class="leaf two"></div></div></section>
+  ${paceHtml(true)}
   <div class="plan">${tasks.map(t => { const ok = planTaskDone(t); return `<a class="plan-row ${ok ? 'done' : ''}" href="${t.href}"><span class="plan-check">${ok ? '✓' : t.icon}</span><span class="plan-main"><b>${esc(t.title)}</b><small>${esc(t.sub)}</small></span><span class="plan-go">→</span></a>`; }).join('')}</div>
   <div class="panel plan-week"><div class="panel-heading"><h3>Bu haftanın hedefleri</h3><a class="tiny-link" href="#/plan">8 haftalık plan →</a></div>
     ${planMsHtml(w)}
@@ -101,8 +102,58 @@ function planMsHtml(w) {
 function planView() {
   const cur = planWeekIndex(), k = dateKey();
   return `<h1 class="page-title">8 haftalık sınav planı</h1><p class="page-sub">${esc(examLabel())} sınavına kadar haftalık hedefler. Her gün: kelime tekrarı, bir ders, bir gramer konusu ve sırayla yazma, konuşma, dinleme ya da okuma. Haftada en az 6 gün, günde 60–75 dakika.</p>
+  ${paceHtml(false)}
   ${PLAN_WEEKS.map((w, i) => { const sd = planStudyDays(w), past = k > w.to, now = i === cur, msAll = w.ms.length + w.gram.length, msOk = w.ms.filter(planMsDone).length + w.gram.filter(id => gramPct(id) >= 80).length;
     return `<div class="panel plan-week ${now ? 'now' : ''} ${past ? 'past' : ''}"><div class="panel-heading"><h3>Hafta ${i + 1} · ${esc(w.title)}</h3><span class="word-tag">${esc(fmtShort(w.from))} – ${esc(fmtShort(w.to))}${now ? ' · bu hafta' : ''}</span></div>
       <p class="plan-goal">${esc(w.goal)}</p>${planMsHtml(w)}
       <div class="plan-days"><b class="${msOk === msAll ? 'ok' : ''}">${msOk} / ${msAll} hedef</b>${(past || now) ? `<span>· ${sd.n} / ${sd.total} gün çalışıldı</span>` : ''}</div></div>`; }).join('')}`;
+}
+
+/* ---------- Hedef sayacı ---------- */
+const PACE_START = '2026-12-09', PACE_END = '2027-01-19';
+// 9 Aralık'ta 13 ders tamamdı (ders tamamlamanın tarihi tutulmadığı için başlangıç sabit)
+const PACE_START_LESSONS = 13;
+const PACE_MOCKS = [['2027-01-12', 1], ['2027-01-19', 3], ['2027-01-26', 5], ['2027-02-01', 6]];
+function paceStats(k = dateKey()) {
+  const t = keyToNum(k), t0 = keyToNum(PACE_START), t1 = keyToNum(PACE_END), span = t1 - t0 + 1;
+  const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+  const lin = (a, b) => Math.floor(a + (b - a) * clamp((t - t0) / (t1 - t0), 0, 1));
+  const left = Math.max(1, t1 - t + 1);
+  const perDay = (rem, unit) => { const n = Math.ceil(Math.max(0, rem) / left); return rem <= 0 ? 'Hedefe ulaştın' : `günde ${n} ${unit}`; };
+  const rows = [];
+  const lDone = LESSONS.filter(l => S.lessons[l.id]).length, lTot = LESSONS.length;
+  rows.push({ id: 'lessons', label: 'Kelime dersleri', icon: '★', done: lDone, target: lin(PACE_START_LESSONS, lTot), total: lTot, unit: 'ders', href: '#/learn', rate: (lTot - PACE_START_LESSONS) / span, perText: perDay(lTot - lDone, 'ders') });
+  const planIds = [].concat(...PLAN_WEEKS.map(w => w.gram)), gDone = planIds.filter(id => gramPct(id) >= 80).length;
+  const gTarget = Math.floor(PLAN_WEEKS.reduce((s, w) => s + w.gram.length * clamp((t - keyToNum(w.from) + 1) / 7, 0, 1), 0) + 1e-9);
+  const gRem = planIds.length - gDone;
+  rows.push({ id: 'grammar', label: 'Gramer konuları', icon: '✎', done: gDone, target: gTarget, total: planIds.length, unit: 'konu', href: '#/grammar', rate: planIds.length / span, perText: gRem <= 0 ? 'Hedefe ulaştın' : `haftada ${Math.ceil(gRem / left * 7)} konu` });
+  const sDone = planCount('w') + planCount('s') + planCount('r') + planCount('l'), sTot = WRITING.length + SPEAKING.length + READING.length + LISTENING.length;
+  rows.push({ id: 'skills', label: 'Beceri görevleri', icon: '✍️', done: sDone, target: lin(0, sTot), total: sTot, unit: 'görev', href: '#/practice', rate: sTot / span, perText: perDay(sTot - sDone, 'görev') });
+  const mDone = (S.exams || []).filter(e => e.d >= PACE_START).length;
+  let mTarget = 0; PACE_MOCKS.forEach(([d, v]) => { if (d <= k) mTarget = v; });
+  rows.push({ id: 'mocks', label: 'Deneme sınavı', icon: '🎯', done: mDone, target: mTarget, total: 6, unit: 'deneme', href: '#/exam', rate: 0, perText: mDone >= 6 ? 'Hedefe ulaştın' : (([d, v]) => `${fmtShort(d)}’a kadar toplam ${v} deneme`)(PACE_MOCKS.find(([, v]) => v > mDone) || PACE_MOCKS[3]) });
+  rows.forEach(r => {
+    const gap = r.done - r.target;
+    r.gap = gap; r.ok = gap >= 0;
+    r.status = gap > 0 ? `${gap} ${r.unit} önde` : gap === 0 ? 'Hedefte' : `${-gap} ${r.unit} geride`;
+    r.daysBehind = gap < 0 && r.rate ? Math.ceil(-gap / r.rate) : (gap < 0 ? null : 0);
+  });
+  const due = dueWords().length;
+  const backlog = { id: 'backlog', label: 'Bekleyen tekrar', icon: '🔁', due, ok: due === 0, status: due ? `${due} kelime bekliyor` : 'Bekleyen tekrar yok', href: '#/review' };
+  const worstDays = Math.max(0, ...rows.slice(0, 3).map(r => r.daysBehind || 0));
+  let verdict, level;
+  if (rows.every(r => r.gap >= 0) && due <= 20) { verdict = rows.some(r => r.gap > 0) ? 'Hedefin önündesin' : 'Hedeftesin'; level = 'ok'; }
+  else if (worstDays <= 2) { verdict = `Biraz geridesin: ~${worstDays} gün`; level = 'warn'; }
+  else { verdict = `Geridesin: en çok ~${worstDays} günlük açık`; level = 'bad'; }
+  return { rows, backlog, worstDays, verdict, level, daysLeft: daysToExam() };
+}
+function paceHtml(compact) {
+  const p = paceStats();
+  const row = r => `<a class="pace-row" href="${r.href}"><span class="pace-ico">${r.icon}</span><span class="pace-main"><span class="pace-top"><b>${esc(r.label)}</b><span class="pace-nums"><b>${r.done}</b> / ${r.target} <small>bugünkü hedef · toplam ${r.total}</small></span></span><span class="pace-bar"><span class="pace-fill ${r.ok ? 'ok' : 'behind'}" style="width:${Math.min(100, r.done / r.total * 100).toFixed(1)}%"></span><span class="pace-mark" style="left:${Math.min(100, r.target / r.total * 100).toFixed(1)}%"></span></span><small class="pace-need">${r.ok && r.gap > 0 ? '' : 'Yetişmek için: '}${esc(r.perText)}</small></span><span class="pace-chip ${r.ok ? 'ok' : 'behind'}">${esc(r.status)}</span></a>`;
+  const b = p.backlog;
+  return `<div class="panel pace pace-${p.level}"><div class="panel-heading"><h3>Hedef sayacı</h3><span class="pace-days">Sınava ${p.daysLeft} gün</span></div>
+    <div class="pace-verdict">${esc(p.verdict)}</div>
+    ${p.rows.map(row).join('')}
+    <a class="pace-row" href="${b.href}"><span class="pace-ico">${b.icon}</span><span class="pace-main"><span class="pace-top"><b>${esc(b.label)}</b></span><small class="pace-need">${b.ok ? 'Hepsi güncel' : 'Önce bunları erit'}</small></span><span class="pace-chip ${b.ok ? 'ok' : 'behind'}">${esc(b.status)}</span></a>
+    ${compact ? '' : '<p class="pace-foot">Hedef çizgisi: 19 Ocak’a kadar bütün dersler, plan gramerleri ve beceri görevleri; deneme sınavları plan haftalarına göre.</p>'}</div>`;
 }

@@ -281,3 +281,24 @@ a.ms-row,button.ms-row{cursor:pointer}a.ms-row:hover span:last-child,button.ms-r
 .soft-button.small{padding:6px 11px;font-size:12px}
 .sweep-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 @media(max-width:700px){.know-row .text-link .key{display:none}}
+
+/* Hedef sayacı */
+.pace{margin-bottom:16px}
+.pace-days{font-size:12px;color:var(--muted);font-weight:600}
+.pace-verdict{font-size:22px;font-weight:800;line-height:1.25;margin:2px 0 12px}
+.pace-ok .pace-verdict{color:var(--ok)}.pace-warn .pace-verdict{color:var(--amber)}.pace-bad .pace-verdict{color:var(--red)}
+.pace-row{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;padding:11px 0;border-top:1px solid #edefe8;text-decoration:none;color:var(--ink)}
+.pace-row:hover .pace-top b:first-child{color:var(--green)}
+.pace-ico{font-size:18px;text-align:center}
+.pace-main{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pace-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;font-size:14px}
+.pace-nums{font-size:13px;color:var(--muted)}.pace-nums b{color:var(--ink)}.pace-nums small{font-size:11px}
+.pace-bar{position:relative;height:8px;border-radius:8px;background:#edefe8;display:block}
+.pace-fill{position:absolute;left:0;top:0;bottom:0;border-radius:8px;display:block;min-width:2px}
+.pace-fill.ok{background:var(--ok)}.pace-fill.behind{background:var(--amber)}
+.pace-mark{position:absolute;top:-3px;bottom:-3px;width:2px;margin-left:-1px;background:var(--ink);opacity:.7;border-radius:1px}
+.pace-need{font-size:12px;color:var(--muted)}
+.pace-chip{font-size:12px;font-weight:700;border-radius:20px;padding:5px 11px;white-space:nowrap}
+.pace-chip.ok{background:var(--green2);color:var(--ok)}.pace-chip.behind{background:var(--red2);color:var(--red)}
+.pace-foot{margin:10px 0 0;padding-top:10px;border-top:1px solid #edefe8;font-size:12px;color:var(--muted);line-height:1.45}
+@media(max-width:560px){.pace-row{grid-template-columns:26px 1fr}.pace-chip{grid-column:2;justify-self:start}.pace-verdict{font-size:19px}}
